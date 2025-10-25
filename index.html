@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget — Compteur Freelance</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; margin:0; background:#f6f7fb; }
+    .wrap { max-width: 560px; margin: 40px auto; padding: 16px; }
+    .card {
+      background:#fff; border-radius: 14px; padding: 20px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.08);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    p  { margin: 6px 0 12px; color:#333; }
+    .value { font-size: 44px; font-weight: 800; letter-spacing: .5px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; }
+    button {
+      border:1px solid #e3e6ef; border-radius:10px; padding:10px 14px; cursor:pointer; background:#fafbff;
+    }
+    button:active { transform: translateY(1px); }
+    .muted { color:#6b7280; font-size: 12px; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Cockpit freelance — compteur</h1>
+      <p>Ajoute +100 chaque fois que tu fais une vente (exemple simple).</p>
+      <div class="value">€ <span id="ca">0</span></div>
+      <div class="row">
+        <button id="plus">+100</button>
+        <button id="reset">Remettre à 0</button>
+      </div>
+      <div class="muted">Astuce : clique sur “+100” plusieurs fois. Tu peux modifier le montant dans le code si besoin.</div>
+    </div>
+  </div>
+
+  <script>
+    const span = document.getElementById('ca');
+    const plus = document.getElementById('plus');
+    const reset = document.getElementById('reset');
+    let v = 0;
+    plus.addEventListener('click', () => { v += 100; span.textContent = v; });
+    reset.addEventListener('click', () => { v = 0; span.textContent = v; });
+  </script>
+</body>
+</html>
